@@ -1,6 +1,7 @@
 package com.example.task3.controller;
 
 
+import com.example.task3.DTO.InstructorCreate;
 import com.example.task3.model.Instructor;
 import com.example.task3.service.InstructorService;
 import jakarta.validation.Valid;
@@ -16,7 +17,7 @@ public class InstructorController {
         this.instructorService = instructorService;
     }
     @PostMapping
-    public Instructor createInstructor(@Valid @RequestBody Instructor instructor) {
+    public Instructor createInstructor(@Valid @RequestBody InstructorCreate instructor) {
         return instructorService.addInstructor(instructor);
     }
     @GetMapping
@@ -28,13 +29,12 @@ public class InstructorController {
         return instructorService.getInstructorById(id);
     }
     @PutMapping("/{id}")
-    public Instructor updateInstructor(@PathVariable Long id, @Valid @RequestBody Instructor instructor) {
+    public Instructor updateInstructor(@PathVariable Long id, @Valid @RequestBody InstructorCreate instructor) {
         return instructorService.updateInstructor(instructor, id);
     }
     @DeleteMapping("/{id}")
     public String deleteInstructor(@PathVariable Long id) {
-        instructorService.deleteInstructor(id);
-        return "Instructor with id "+id+" has been deleted";
+        return instructorService.deleteInstructor(id);
     }
 
 

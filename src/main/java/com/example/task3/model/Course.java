@@ -1,6 +1,7 @@
 package com.example.task3.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -30,16 +31,25 @@ public class Course {
     @Max(value = 8, message = "Semester cannot exceed 8")
     private Integer semester;
 
-    @ManyToOne
-    @JoinColumn(name="instructor_id")
-    private Instructor instructor;
+    public List<Instructor> getInstructors() {
+        return instructors;
+    }
 
-    @JsonBackReference("department-courses")
-    @ManyToOne
-    @JoinColumn(name="department_id")
-    private Department department;
+    public void setInstructors(List<Instructor> instructors) {
+        this.instructors = instructors;
+    }
 
-    @JsonBackReference("student-courses")
+    @JsonManagedReference("course-instructors")
+    @OneToMany(mappedBy = "course")
+    private List<Instructor> instructors = new ArrayList<>();
+
+
+
+    @JsonIgnore
+    @ManyToMany(mappedBy = "courses")
+    private List<Department> departments = new ArrayList<>();
+
+    @JsonIgnore
     @ManyToMany(mappedBy = "courses")
     private List<Student> students=new ArrayList<>();
 
@@ -73,21 +83,6 @@ public class Course {
         this.semester = semester;
     }
 
-    public Instructor getInstructor() {
-        return instructor;
-    }
-
-    public void setInstructor(Instructor instructor) {
-        this.instructor = instructor;
-    }
-
-    public Department getDepartment() {
-        return department;
-    }
-
-    public void setDepartment(Department department) {
-        this.department = department;
-    }
 
     public List<Student> getStudents() {
         return students;
@@ -95,5 +90,13 @@ public class Course {
 
     public void setStudents(List<Student> students) {
         this.students = students;
+    }
+
+    public List<Department> getDepartments() {
+        return departments;
+    }
+
+    public void setDepartments(List<Department> departments) {
+        this.departments = departments;
     }
 }

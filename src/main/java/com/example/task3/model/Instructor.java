@@ -1,10 +1,10 @@
 package com.example.task3.model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -25,37 +25,45 @@ public class Instructor {
     )
     private String phoneNumber;
 
-    @OneToMany(mappedBy = "instructor")
-    private List<Course> courses=new ArrayList<>();
+    @JsonBackReference("course-instructors")
+    @ManyToOne
+    @JoinColumn(name = "course_id")
+    private Course course;
 
 
-    public Instructor() {}
+    public Instructor() {
+    }
 
-    public Instructor( String name, String phoneNumber) {
+    public Instructor(String name, String phoneNumber) {
         this.name = name;
         this.phoneNumber = phoneNumber;
     }
+
     public Long getId() {
         return id;
     }
+
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
+
     public String getPhoneNumber() {
         return phoneNumber;
     }
+
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
-
-    public List<Course> getCourses() {
-        return courses;
+    public Course getCourse() {
+        return course;
     }
 
-    public void setCourses(List<Course> courses) {
-        this.courses = courses;
+    public void setCourse(Course course) {
+        this.course = course;
     }
+
 }

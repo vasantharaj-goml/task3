@@ -1,8 +1,10 @@
 package com.example.task3.service;
 
+import com.example.task3.DTO.StudentProfileCreate;
 import com.example.task3.exceptions.ResourceNotFoundException;
 import com.example.task3.model.StudentProfile;
 import com.example.task3.repository.StudentProfileRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,31 +16,32 @@ public class StudentProfileService {
     {
         this.studentProfileRepository=studentProfileRespository;
     }
-    public StudentProfile saveProfile(StudentProfile profile)
+    @Transactional
+    public StudentProfile saveProfile(StudentProfileCreate profile)
     {
-        return studentProfileRepository.save(profile);
+        StudentProfile newStudentProfile=new StudentProfile();
+        newStudentProfile.setCgpa(profile.getCgpa());
+        newStudentProfile.setAddress(profile.getAddress());
+        return studentProfileRepository.save(newStudentProfile);
     }
+    @Transactional
     public List<StudentProfile> getAllProfiles()
     {
         return studentProfileRepository.findAll();
     }
+    @Transactional
     public StudentProfile getProfileById(Long id)
     {
         return studentProfileRepository.findById(id).orElseThrow(
                 ()-> new ResourceNotFoundException("Student Profile Not Found with id: " + id));
     }
-    public StudentProfile updateProfile(Long id, StudentProfile profile)
+    @Transactional
+    public StudentProfile updateProfile(Long id, StudentProfileCreate profile)
     {
         StudentProfile existing =getProfileById(id);
         existing.setCgpa(profile.getCgpa());
         existing.setAddress(profile.getAddress());
         return studentProfileRepository.save(existing);
     }
-    public String deleteProfileById(Long id){
-        if (!studentProfileRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Student Profile Not Found with id: " + id);
-        }
-        studentProfileRepository.deleteById(id);
-        return "Profile with id:"+id+" has been deleted";
-    }
+
 }

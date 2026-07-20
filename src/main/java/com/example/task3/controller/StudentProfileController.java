@@ -1,5 +1,6 @@
 package com.example.task3.controller;
 
+import com.example.task3.DTO.StudentProfileCreate;
 import com.example.task3.model.StudentProfile;
 import com.example.task3.service.StudentProfileService;
 import jakarta.validation.Valid;
@@ -16,7 +17,7 @@ public class StudentProfileController {
         this.studentProfileService = studentProfileService;
     }
     @PostMapping
-    public String saveProfile(@Valid @RequestBody StudentProfile profile)
+    public String saveProfile(@Valid @RequestBody StudentProfileCreate profile)
     {
         studentProfileService.saveProfile(profile);
         return "StudentProfile Saved Successfully";
@@ -32,14 +33,8 @@ public class StudentProfileController {
         return studentProfileService.getProfileById(id);
     }
     @PutMapping("/{id}")
-    public StudentProfile updateProfile(@PathVariable Long id,@Valid @RequestBody StudentProfile profile)
+    public StudentProfile updateProfile(@PathVariable Long id,@Valid @RequestBody StudentProfileCreate profile)
     {
         return studentProfileService.updateProfile(id, profile);
     }
-    @DeleteMapping("/{id}")
-    public String deleteProfile(@PathVariable Long id)
-    {
-         return studentProfileService.deleteProfileById(id);
-    }
-
 }

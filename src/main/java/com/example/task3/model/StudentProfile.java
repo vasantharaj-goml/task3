@@ -1,6 +1,7 @@
 package com.example.task3.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -20,7 +21,7 @@ public class StudentProfile {
     @Size(min = 5, max = 255, message = "Address must be between 5 and 255 characters")
     private String address;
 
-    @JsonBackReference
+    @JsonIgnore
     @OneToOne(mappedBy = "profile")
     private Student student;
 

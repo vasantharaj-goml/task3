@@ -29,7 +29,12 @@ public class Department {
 
 
     @JsonManagedReference("department-courses")
-    @OneToMany(mappedBy = "department")
+    @ManyToMany
+    @JoinTable(
+            name = "department_course",
+            joinColumns = @JoinColumn(name = "department_id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id")
+    )
     private List<Course> courses=new ArrayList<>();
 
     public Department() {}

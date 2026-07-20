@@ -1,6 +1,7 @@
 package com.example.task3.controller;
 
 
+import com.example.task3.DTO.StudentCreate;
 import com.example.task3.model.Student;
 import com.example.task3.service.StudentProfileService;
 import com.example.task3.service.StudentService;
@@ -19,7 +20,7 @@ public class StudentController {
         this.studentService = studentService;
     }
     @PostMapping
-    public Student saveStudent(@Valid @RequestBody Student student) {
+    public Student saveStudent(@Valid @RequestBody StudentCreate student) {
         return studentService.saveStudent(student);
     }
     @GetMapping("/{id}")
@@ -31,12 +32,13 @@ public class StudentController {
         return studentService.getAllStudents();
     }
     @PutMapping("/{id}")
-    public Student updateStudent(@Valid @RequestBody Student student, @PathVariable Long id) {
+    public Student updateStudent(@Valid @RequestBody StudentCreate student, @PathVariable Long id) {
         return studentService.updateStudent(id, student);
     }
     @DeleteMapping("/{id}")
-    public void deleteStudentById(@PathVariable Long id){
-        studentService.deleteStudentById(id);
+    public String deleteStudentById(@PathVariable Long id){
+
+        return studentService.deleteStudentById(id);
     }
 
 

@@ -1,6 +1,9 @@
 package com.example.task3.controller;
 
 
+import com.example.task3.DTO.CourseCreate;
+import com.example.task3.DTO.DepartmentCourseAssign;
+import com.example.task3.DTO.DepartmentCreate;
 import com.example.task3.model.Department;
 import com.example.task3.service.DepartmentService;
 import jakarta.validation.Valid;
@@ -16,7 +19,7 @@ public class DepartmentController {
         this.departmentService = departmentService;
     }
     @PostMapping
-    public Department addDepartment(@Valid @RequestBody Department department) {
+    public Department addDepartment(@Valid @RequestBody DepartmentCreate department) {
         return departmentService.addDepartment(department);
     }
     @GetMapping
@@ -25,14 +28,14 @@ public class DepartmentController {
     }
     @GetMapping("/{id}")
     public Department getDepartmentById(@PathVariable Long id) {
-        return departmentService.getDepartment(id);
+        return departmentService.getDepartmentById(id);
     }
     @PutMapping("/{id}")
-    public Department updateDepartment(@Valid @RequestBody Department department,@PathVariable Long id) {
+    public Department updateDepartment(@Valid @RequestBody DepartmentCreate department,@PathVariable Long id) {
         return departmentService.updateDepartment(id, department);
     }
-    @DeleteMapping("/{id}")
-    public void deleteDepartment(@PathVariable Long id) {
-        departmentService.deleteDepartment(id);
+    @PutMapping("/{id}/courses")
+    public Department addCourse(@PathVariable Long id, @Valid @RequestBody DepartmentCourseAssign dto) {
+        return departmentService.addCourseToDepartement(id, dto);
     }
 }

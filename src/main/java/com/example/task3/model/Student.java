@@ -40,8 +40,8 @@ public class Student {
     @Size(min = 3, max = 20, message = "Roll number must be between 3 and 20 characters")
     private String rollNumber;
 
-    @JsonManagedReference
-    @OneToOne
+    @JsonManagedReference("student-profile")
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "profile_id")
     private StudentProfile profile;
 
