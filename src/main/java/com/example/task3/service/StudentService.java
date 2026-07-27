@@ -35,7 +35,7 @@ public class StudentService {
         student.setName(studentdto.getName());
         student.setEmail(studentdto.getEmail());
         student.setAge(studentdto.getAge());
-        student.setPhoneNumber(studentdto.getPhoneNumber());
+        student.setPhoneNumber(studentdto.  getPhoneNumber());
         student.setRollNumber(studentdto.getRollNumber());
 
 
