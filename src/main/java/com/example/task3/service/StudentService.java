@@ -41,7 +41,7 @@ public class StudentService {
 
         StudentProfile profile=new StudentProfile();
         profile.setCgpa(studentdto.getProfile().getCgpa());
-        profile.setAddress(studentdto.getProfile().getAddress());
+
 
         student.setProfile(profile);
         profile.setStudent(student);
